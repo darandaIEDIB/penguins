@@ -29,16 +29,30 @@ Se han entrenado y serializado los siguientes algoritmos de clasificación:
 ## 🛠️ Estructura del Proyecto
 
 ```text
-├── models/                     # Archivos serializados (.pck)
-│   ├── penguin_rLogistic-model.pck
-│   ├── penguin_svm-model.pck
-│   ├── penguin_tree-model.pck
-│   └── penguin_kNN-model.pck
-├── penguins_lter.csv           # Dataset original
-├── main.ipynb                  # Notebook de entrenamiento y análisis
-├── penguin_predict_app.py      # Punto de entrada de la API (Flask)
-├── penguin_predict_service.py  # Lógica de preprocesamiento y predicción
-└── README.md                   # Documentación
+PENGUINS/
+├── datasets/                        # Datos fuente
+│   ├── penguins_lter.csv            # Dataset principal
+│   └── penguins_lter_checker.csv    # Dataset de validación
+│
+├── models/                          # Modelos entrenados y serializados (.pck)
+│   ├── penguin_rLogistic-model.pck  # Regresión Logística + Scaler + DV
+│   ├── penguin_svm-model.pck        # Support Vector Machine
+│   ├── penguin_tree-model.pck       # Árbol de Decisión
+│   └── penguin_kNN-model.pck        # K-Nearest Neighbors
+│
+├── notebooks/                       # Entrenamiento y Análisis
+│   ├── LogisticRegresion_PenguinsPalmer.ipynb
+│   ├── SVM_PenguinsPalmer.ipynb
+│   ├── DecisionTree_PenguinsPalmer.ipynb
+│   └── kNearest_PenguinsPalmer.ipynb
+│
+├── requests/                        # Pruebas de la API
+│   └── penguin-requests.ipynb       # Notebook para lanzar peticiones a la API
+│
+├── penguin_predict_app.py           # Aplicación principal (Servidor Flask)
+├── penguin_predict_service.py       # Lógica de negocio (Preprocesamiento y Predicción)
+├── penguin_environtment.yml         # Archivo de entorno (Conda)
+└── README.md                        # Documentación del proyecto
 ```
 
 ## 📝 Nota
