@@ -39,6 +39,7 @@ Se han entrenado y serializado los siguientes algoritmos de clasificación:
 ├── penguin_predict_app.py      # Punto de entrada de la API (Flask)
 ├── penguin_predict_service.py  # Lógica de preprocesamiento y predicción
 └── README.md                   # Documentación
+```
 
 ## 📝 Nota
 
