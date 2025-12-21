@@ -5,16 +5,16 @@ from penguin_predict_service import predict_penguin_single
 app = Flask('penguin-predict')
 
 with open('models/penguin_rLogistic-model.pck', 'rb') as lr:
-    lrdv, lrmodel = pickle.load(lr)
+    lrdv, lrmodel, lrscaler = pickle.load(lr)
 
 with open('models/penguin_svm-model.pck', 'rb') as svm:
-    svmdv, svmmodel = pickle.load(svm)
+    svmdv, svmmodel, svmscaler = pickle.load(svm)
 
 with open('models/penguin_tree-model.pck', 'rb') as tree:
-    treemdv, treemodel = pickle.load(tree)    
+    treemdv, treemodel, treescaler = pickle.load(tree)    
 
 with open('models/penguin_kNN-model.pck', 'rb') as knn:
-    knnmdv, knnmodel = pickle.load(knn)     
+    knnmdv, knnmodel, knnscaler = pickle.load(knn)     
 
 #Variable global para pasar specie a string
 species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}    
@@ -23,7 +23,7 @@ species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}
 def predict_lr():
     penguin = request.get_json()
        
-    prediction = predict_penguin_single(penguin, lrdv, lrmodel)
+    prediction = predict_penguin_single(penguin, lrdv, lrmodel, lrscaler)
     
     result = {
         'specie_int': int(prediction),
@@ -37,7 +37,7 @@ def predict_lr():
 def predict_svm():
     penguin = request.get_json()
        
-    prediction = predict_penguin_single(penguin, svmdv, svmmodel)
+    prediction = predict_penguin_single(penguin, svmdv, svmmodel, svmscaler)
     
     result = {
         'specie_int': int(prediction),
@@ -50,7 +50,7 @@ def predict_svm():
 def predict_tree():
     penguin = request.get_json()
        
-    prediction = predict_penguin_single(penguin, treemdv, treemodel)
+    prediction = predict_penguin_single(penguin, treemdv, treemodel, treescaler)
     
     result = {
         'specie_int': int(prediction),
@@ -63,7 +63,7 @@ def predict_tree():
 def predict_knn():
     penguin = request.get_json()
        
-    prediction = predict_penguin_single(penguin, knnmdv, knnmodel)
+    prediction = predict_penguin_single(penguin, knnmdv, knnmodel, knnscaler)
     
     result = {
         'specie_int': int(prediction),

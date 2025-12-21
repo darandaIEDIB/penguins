@@ -1,11 +1,6 @@
 import pandas as pd
-import numpy as np
-from sklearn.preprocessing import StandardScaler
 
-def predict_penguin_single(penguin, dv, model):
-
-    #Dado que los datos los tenemos estadarizados en el modelo de prediccion, hay que estandarizarlos aquí también
-    scaler = StandardScaler()
+def predict_penguin_single(penguin, dv, model, scaler):
     
     #Definir las columnas categóricas y numéricas en el mismo orden que el modelo de predicción
     categorical = ['island', 'sex']
@@ -15,20 +10,25 @@ def predict_penguin_single(penguin, dv, model):
     df_penguin = pd.DataFrame([penguin])
 
     #Convertimos los tipos de datos a los del modelo de predicción
-    df_penguin[numerical] = df_penguin[numerical].astype(float)
-    df_penguin[categorical] = df_penguin[categorical].astype(str)
+    df_penguin_numerical = df_penguin[numerical].astype(float)
+    df_penguin_categorical = df_penguin[categorical].astype(str)
 
-    #Solucion de problema que habia que habia entranado los modelos de predicción con todo en el DicVectorizer, ahora van por separado como decia los apuntes.
+    #Solucion de problema que en el que habia entrenado los modelos de predicción con todos los campos en el DicVectorizer, ahora van por separado como decia la entrega.
     
     #Escalamos los valores numéricos 
-    numerical_scaled = scaler.fit_transform(df_penguin[numerical])
+    numerical_scaled = scaler.transform(df_penguin_numerical)
 
-    val_dict = df_penguin[categorical].to_dict(orient='records')
     #Vectorizamos los datos categóricos
+    val_dict = df_penguin_categorical.to_dict(orient='records')
     categorical_vectorize = dv.transform(val_dict)
 
-    #Unimos los datos numéricos y categóricos
-    penguin_predict = np.hstack((numerical_scaled, categorical_vectorize))
+    #Creamos dataframes para poder concatenar siguiendo el orden correcto
+    df_penguin_numerical = pd.DataFrame(numerical_scaled, columns=numerical)
+    df_penguin_categorical = pd.DataFrame(categorical_vectorize, columns=dv.get_feature_names_out())
+    
+    #Respetamos los indices por si acaso
+    penguin_predict = pd.concat([df_penguin_numerical, df_penguin_categorical], axis=1)
+
     #Realizamos la predicción
     y_pred = model.predict(penguin_predict)
 
