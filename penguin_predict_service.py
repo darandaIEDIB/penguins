@@ -30,6 +30,6 @@ def predict_penguin_single(penguin, dv, model, scaler):
     penguin_predict = pd.concat([df_penguin_numerical, df_penguin_categorical], axis=1)
 
     #Realizamos la predicción
-    y_pred = model.predict(penguin_predict)
+    y_pred = model.predict(penguin_predict.values)
 
     return y_pred[0]
