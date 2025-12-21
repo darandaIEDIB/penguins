@@ -1,6 +1,6 @@
 import pickle
 from flask import Flask, jsonify, request
-from penguin_predict_service import predict_single
+from penguin_predict_service import predict_penguin_single
 
 app = Flask('penguin-predict')
 
@@ -16,16 +16,15 @@ with open('models/penguin_tree-model.pck', 'rb') as tree:
 with open('models/penguin_kNN-model.pck', 'rb') as knn:
     knnmdv, knnmodel = pickle.load(knn)     
 
+#Variable global para pasar specie a string
+species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}    
+
 @app.route('/predict-lr', methods=['POST'])
 def predict_lr():
     penguin = request.get_json()
-
        
-    prediction = predict_single(penguin, lrdv, lrmodel)
+    prediction = predict_penguin_single(penguin, lrdv, lrmodel)
     
-    #Pasar specie a a string
-    species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}
-
     result = {
         'specie_int': int(prediction),
         'specie': species_map[int(prediction)]
@@ -37,13 +36,9 @@ def predict_lr():
 @app.route('/predict-svm', methods=['POST'])
 def predict_svm():
     penguin = request.get_json()
-
        
-    prediction = predict_single(penguin, svmdv, svmmodel)
+    prediction = predict_penguin_single(penguin, svmdv, svmmodel)
     
-    #Pasar specie a a string
-    species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}
-
     result = {
         'specie_int': int(prediction),
         'specie': species_map[int(prediction)]
@@ -54,13 +49,9 @@ def predict_svm():
 @app.route('/predict-tree', methods=['POST'])
 def predict_tree():
     penguin = request.get_json()
-
        
-    prediction = predict_single(penguin, treemdv, treemodel)
+    prediction = predict_penguin_single(penguin, treemdv, treemodel)
     
-    #Pasar specie a a string
-    species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}
-
     result = {
         'specie_int': int(prediction),
         'specie': species_map[int(prediction)]
@@ -71,13 +62,9 @@ def predict_tree():
 @app.route('/predict-knn', methods=['POST'])
 def predict_knn():
     penguin = request.get_json()
-
        
-    prediction = predict_single(penguin, knnmdv, knnmodel)
+    prediction = predict_penguin_single(penguin, knnmdv, knnmodel)
     
-    #Pasar specie a a string
-    species_map = {0:'Adelie', 1:'Chinstrap', 2:'Gentoo'}
-
     result = {
         'specie_int': int(prediction),
         'specie': species_map[int(prediction)]
