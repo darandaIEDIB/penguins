@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 from sklearn.preprocessing import StandardScaler
 
 def predict_penguin_single(penguin, dv, model):
@@ -10,15 +11,25 @@ def predict_penguin_single(penguin, dv, model):
     categorical = ['island', 'sex']
     numerical = ['bill_length_mm', 'bill_depth_mm', 'flipper_length_mm','body_mass_g']
 
-    #Pasamos variable penguin a DataFrame de pandas con el orden correcto de columnas
-    penguin = pd.DataFrame([penguin], columns=categorical + numerical)
+    #Tenemos que tener el mismo tipo de dato que el modelo de predicción, ya que el json lo pasa todo a string
+    df_penguin = pd.DataFrame([penguin])
 
-    #Escalamos los valores numéricos
-    penguin[numerical] = scaler.fit_transform(penguin[numerical])
+    #Convertimos los tipos de datos a los del modelo de predicción
+    df_penguin[numerical] = df_penguin[numerical].astype(float)
+    df_penguin[categorical] = df_penguin[categorical].astype(str)
 
-    #Transformamos los datos y hacemos la predicción
-    val_dict = penguin[categorical + numerical].to_dict(orient='records')
-    x = dv.transform(val_dict)
-    y_pred = model.predict(x)
+    #Solucion de problema que habia que habia entranado los modelos de predicción con todo en el DicVectorizer, ahora van por separado como decia los apuntes.
+    
+    #Escalamos los valores numéricos 
+    numerical_scaled = scaler.fit_transform(df_penguin[numerical])
+
+    val_dict = df_penguin[categorical].to_dict(orient='records')
+    #Vectorizamos los datos categóricos
+    categorical_vectorize = dv.transform(val_dict)
+
+    #Unimos los datos numéricos y categóricos
+    penguin_predict = np.hstack((numerical_scaled, categorical_vectorize))
+    #Realizamos la predicción
+    y_pred = model.predict(penguin_predict)
 
     return y_pred[0]
